@@ -16,7 +16,7 @@ de LinkContrata; para esas no uses esta skill.)
 Si el usuario tiene (o quiere) un flujo con IA para esta oportunidad, usa la skill `trabajar-flujo` (`start_flow` para
 abrirlo): cada paso queda registrado con su informe y sus fuentes, y las decisiones las toma la empresa en la web.
 
-Esta skill casi solo lee: los comandos de lectura (`list_opportunities`, `get_public_opportunity`, `get_process_deadlines`, `whoami`,
+Esta skill casi solo lee: los comandos de lectura (`list_opportunities`, `get_public_opportunity`, `get_bases_section`, `get_process_deadlines`, `whoami`,
 `get_company_procurement_profile`, `get_bidder_profile`, `check_experience_threshold`, `search_norms`,
 `get_norm_article`, `search_regulations`, `get_regulatory_document`) van por `batch`, y puedes juntar varios en una llamada (p. ej. la
 ficha y `whoami`). Si no conoces los argumentos de un comando, pídelos con `describe_command`.
@@ -33,6 +33,14 @@ ficha y `whoami`). Si no conoces los argumentos de un comando, pídelos con `des
      `true` y `text` está vacío, las Bases son un PDF escaneado que aún no se leyó con OCR: dilo, no inventes
      requisitos y usa el PDF (`source_url`) o pídeselos al usuario. Con `extraction_method: "ocr"` el texto viene de OCR:
      verifica cifras y plazos contra el PDF antes de afirmarlos.
+   - **Lee las Bases por secciones**, no el `text` de la ficha (son solo sus primeros 120 000 caracteres). Con
+     `source_document.text_format: "markdown"`, `source_document.sections` es el índice (`index`, `title`, `level`;
+     un capítulo incluye sus numerales): pide con `get_bases_section` (`id`, `section`: el `index` o una palabra del
+     título) las que necesitas — objeto y alcance, requisitos de calificación, documentos de presentación obligatoria,
+     factores de evaluación, términos de referencia / especificaciones técnicas, proforma del contrato, anexos — y
+     varias a la vez en un `batch`. Si la respuesta trae `next_offset`, sigue con ese `offset` y la misma `section`.
+     Con `text_format: "text"` (sin secciones) lee por tramos con `offset` y `length` (hasta 50 000 caracteres) y
+     busca los capítulos por su título. Cita la sección (su `title`) de cada requisito.
 2. **Avisa el plazo** según `phase` (fechas en hora de Lima):
    - `open`: di hasta cuándo puede postular (`apply_until`) y cuánto falta. Es el fin del «Registro de participantes»
      en el SEACE: la empresa debe **registrarse como participante antes** de esa fecha, y presenta la oferta del
