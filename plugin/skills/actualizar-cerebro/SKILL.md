@@ -25,6 +25,8 @@ el usuario confirma y tú guardas**.
 | `import_brain` · `update_brain_page` | `execute` | Guardar nodos/páginas nuevos o editar una página (con `expected_version`). |
 | `update_bidder_profile` · `add_bidder_experience` | `execute` | Nueva vigencia del RNP o del poder; una experiencia **con contrato y conformidad**. |
 | `resolve_brain_suggestion` | `execute` | Cerrar una sugerencia de un flujo: `done` (guardado) o `dismissed` (el usuario no quiere guardar nada). |
+| `get_search_preferences` · `update_search_preferences` | `batch` / `execute` | «Qué buscamos» (lo que la empresa quiere que se le recomiende). |
+| `list_recommendations` (`status: "dismissed"`) | `batch` | Lo que la empresa descartó y por qué: pistas de qué ajustar en «Qué buscamos». |
 
 ## Si tu IA tiene Google Drive o Gmail conectados
 
@@ -68,7 +70,11 @@ Si no tienes esos conectores, pídele al usuario los archivos o el texto; no le 
 5. **Fuentes nuevas** (si el usuario las da): la web de la empresa, un folleto, contratos o actas de conformidad recientes.
    Compara con lo que ya hay (`search_brain`) y propón solo **lo nuevo o lo que cambió**, citando la fuente en
    `source_label`. Reutiliza las keys y los tipos existentes para actualizar en vez de duplicar.
-6. **Cerrar**: vuelve a pedir `get_brain_readiness`, resume qué se guardó, qué quedó pendiente (y de quién depende) y
+6. **«Qué buscamos»**: léelo con `get_search_preferences` y `list_recommendations` con `status: "dismissed"`. Si los
+   descartes repiten un motivo (la misma región, entidad, rango de monto o rubro) o cambió dónde opera la empresa o
+   cuánto puede asumir, propón el ajuste y guárdalo con `update_search_preferences` (todo «Qué buscamos», con
+   `expected_version` y `user_confirmation`) si el usuario lo confirma.
+7. **Cerrar**: vuelve a pedir `get_brain_readiness`, resume qué se guardó, qué quedó pendiente (y de quién depende) y
    recuerda que las páginas nuevas **nacen sin indexar**: una persona las revisa y enciende *Búsqueda (RAG)* en la web.
 
 ## Reglas

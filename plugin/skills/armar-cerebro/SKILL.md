@@ -22,6 +22,7 @@ oferta salen mejor cuando el asistente cita lo que la empresa **acredita**, no l
 | `import_brain` | `execute` | Guardar en **una transacción** nodos, relaciones y páginas nuevas. |
 | `update_brain_page` | `execute` | Editar una página con `expected_version` (nunca pisa la edición de otro). |
 | `get_bidder_profile` · `update_bidder_profile` · `add_bidder_experience` | `batch` / `execute` | Los datos del postor (RNP, representante legal, experiencias): los mismos hechos que el Cerebro, en forma estructurada. |
+| `get_search_preferences` · `update_search_preferences` | `batch` / `execute` | «Qué buscamos»: la página del Cerebro con lo que la empresa quiere que se le recomiende (tipo de contratación, regiones, montos, palabras y entidades que no). |
 
 ## Si tu IA tiene Google Drive o Gmail conectados
 
@@ -70,9 +71,15 @@ Si no tienes esos conectores, pídele al usuario los archivos o el texto; no le 
    `experiencias` de `get_brain_readiness` dicen qué está en un lado y no en el otro.
 6. **Editar** una página existente: lee su versión con `get_brain_page` y usa `update_brain_page` con `expected_version`.
    Si responde *version_conflict*, vuelve a leerla y fusiona; no sobrescribas.
-7. **Cerrar**: vuelve a pedir `get_brain_readiness`, di qué se guardó, qué falta (y a quién pedírselo) y recuerda que las páginas nuevas **nacen sin indexar**:
+7. **«Qué buscamos»**: con lo aprendido (rubros, regiones donde opera, montos que puede asumir, lo que NO hace),
+   propón al usuario sus preferencias partiendo de `get_search_preferences` → `suggested`, y guárdalas con
+   `update_search_preferences` (lista completa, `expected_version`, `user_confirmation`) cuando las confirme. Lo que NO
+   hace va a `exclude_keywords`. LinkContrata escribe esa página sola: no la crees con `import_brain`.
+8. **Cerrar**: vuelve a pedir `get_brain_readiness`, di qué se guardó, qué falta (y a quién pedírselo) y recuerda que las páginas nuevas **nacen sin indexar**:
    una persona las revisa y enciende *Búsqueda (RAG)* en la web (Cerebro → Documentos) para que `search_brain` las encuentre.
-8. **Mantenerlo al día**: el Cerebro envejece (RNP y poderes que vencen, páginas sin revisar, lo que dejan los flujos al
+   Las recomendaciones de la empresa (`list_recommendations`) se recalculan con el Cerebro nuevo cada mañana; para
+   verlas ya, `refresh_recommendations`.
+9. **Mantenerlo al día**: el Cerebro envejece (RNP y poderes que vencen, páginas sin revisar, lo que dejan los flujos al
    presentar una oferta o conocer el resultado). Para revisarlo y actualizarlo después, usa la skill `actualizar-cerebro`.
 
 ## Reglas

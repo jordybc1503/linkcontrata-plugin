@@ -13,13 +13,21 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
 
 ## Camino corto: con el Cerebro
 
-1. **¿El Cerebro sirve para buscar?** En un `batch`: `whoami`, `get_brain_readiness` y `get_company_procurement_profile`.
+1. **¿El Cerebro sirve para buscar?** En un `batch`: `whoami`, `get_brain_readiness`, `get_search_preferences` y
+   `get_company_procurement_profile`. Si «Qué buscamos» está vacío (`page: null`), propón al usuario definirlo
+   partiendo de `suggested` (tipo de contratación, regiones, rango de monto, palabras que busca y que no, entidades
+   que no, resumen por correo) y guárdalo con `update_search_preferences` (lista completa, `expected_version` = la
+   `page.version` leída o 0, `user_confirmation` = lo que dijo) por `execute`; si no quiere, sigue sin él.
    Si `get_brain_readiness` dice que falla `capacidades` (no hay nodos Servicio, Producto, Especialidad, Obra…),
    ofrece armarlo con la skill `armar-cerebro`; si la empresa tiene experiencias en los datos del postor, el ranking
    igual busca por ellas (paso 2); si tampoco, pregunta qué hace la empresa y sigue por el camino manual. Avisa (sin frenar) de los otros `checks` con `ok: false`, sobre todo los bloqueantes: RNP,
    representante legal, experiencias. Si `palabras_clave` falla, propón al usuario las palabras con que las entidades
    piden sus servicios (afinan mucho la búsqueda) y guárdalas con `import_brain` cuando las confirme.
-2. **Ranking**: `find_opportunities_for_me` (`limit` hasta 30). Devuelve procesos ABIERTOS para postular con
+2. **Ranking**: `list_recommendations` es la lista guardada de la empresa (públicas y privadas abiertas, con su
+   `status` y el feedback de la empresa; `meta.empty_reason` dice por qué está vacía y `meta.readiness` qué le falta
+   al Cerebro); si su `meta.refreshed_at` es de otro día o acabas de cambiar el Cerebro, `refresh_recommendations`
+   por `execute`. `find_opportunities_for_me` (`limit` hasta 30) es el mismo ranking en vivo, solo públicas, tal
+   como tú ves el Cerebro. Ambos devuelven procesos ABIERTOS para postular con
    `fit_score`, `reasons` (cada una cita el nodo `[[key]]` y las páginas del Cerebro de donde sale), `blockers` (RNP del
    capítulo que pide el proceso, experiencia, monto sobre el máximo del perfil, registro que cierra en < 48 h, cada uno
    con su `fix`) y `apply_until` (hasta cuándo registrarse o cotizar). `meta.blockers` = lo que le falta a la
@@ -31,6 +39,10 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
    experiencia mínima que piden, `check_experience_threshold`. Lo que no puedas respaldar queda **por confirmar**.
 4. **Entrega la lista** (lo mejor primero): código, entidad, monto (o «no publicado»), plazo real (`apply_until`, hora de
    Lima), por qué encaja (cita el nodo o página del Cerebro), los bloqueos y qué falta confirmar. Si nada encaja, dilo.
+   - **Feedback**: lo que el usuario quiera ver después, `save_recommendation`; lo que no le interesa,
+     `dismiss_recommendation` con `reason` (`monto`, `region`, `rubro`, `plazo`, `requisitos`, `otro`) — no vuelve a
+     salir y las parecidas bajan. Si la respuesta trae `preference_hint`, propónselo («¿Excluir a ENTIDAD X de Qué
+     buscamos?») y, si acepta, `update_search_preferences` con todo «Qué buscamos» y ese `field` = su `value`.
 5. **Postular**: cuando el usuario diga a cuáles («ayúdame a postular a x, y, z»), confirma la lista con él y abre un
    flujo de postulación por proceso con `start_offer_flows` (`opportunity_ids`, `user_confirmation` = lo que dijo) por
    `execute` (si `list_commands` aún no lo trae, un `start_flow` con `kind: "public_offer"` y el
