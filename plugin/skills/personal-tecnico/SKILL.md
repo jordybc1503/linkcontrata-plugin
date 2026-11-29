@@ -49,6 +49,17 @@ dio el id, búscalo con `list_flows` y pregunta. Lecturas por `batch`, escritura
 7. **Cierra el resumen**: por cada perfil, quién está confirmado y qué documentos faltan. Si el flujo tiene un paso de
    la IA sobre el personal, repórtalo con `submit_flow_step` (ver la skill trabajar-flujo).
 
+## Si tu IA tiene Google Drive o Gmail conectados
+
+LinkContrata no envía correos por la empresa ni lee su Drive. Si tú (la IA) tienes **tus propios conectores** de Google:
+- **Gmail:** con el borrador de `draft_personnel_outreach`, crea un **borrador** en el Gmail del usuario para cada
+  contacto que él indique; no lo envíes sin que lo confirme. Las respuestas con CV que lleguen las lees con su permiso y
+  registras al candidato con `add_personnel_candidate` (`source: "correo"`).
+- **Drive:** los CV, títulos, colegiaturas y constancias de experiencia que la empresa ya tenga en una carpeta úsalos para
+  comparar cada candidato con el perfil y para armar `cv_<rol>`; cita el archivo como fuente.
+- Sin esos conectores, entrega los textos para que el usuario los copie.
+
+
 ## Reglas
 
 - No inventes personas, contactos, experiencia ni perfiles. Los datos de contacto, solo los que el usuario o la
