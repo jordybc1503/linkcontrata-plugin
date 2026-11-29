@@ -15,9 +15,10 @@ y que fue por el asistente. Lo que el servidor **no** impide es que uses los com
 flujo; eso lo prohíbe esta skill (ver Reglas).
 
 Todo se hace con comandos de LinkContrata: las lecturas (`get_flow`, `list_flows`, `list_my_opportunities`,
-`get_public_opportunity`, `search_regulations`…) van por `batch`, y puedes juntar varias en una llamada; lo que
-escribe (`start_flow`, `submit_flow_step`, `ask_company`, `decide_flow_step`, `cancel_flow`, `create_opportunity`)
-va por `execute`, de uno en uno. Si un
+`get_public_opportunity`, `get_offer_package`, `get_offer_document`, `search_regulations`…) van por `batch`, y puedes
+juntar varias en una llamada; lo que escribe (`start_flow`, `start_offer_flows`, `start_subflow`, `submit_flow_step`,
+`ask_company`, `save_offer_document`, `approve_offer_document`, `decide_flow_step`, `cancel_flow`,
+`create_opportunity`) va por `execute`, de uno en uno. Si un
 paso nombra un comando que no has usado, pide su esquema con `describe_command`.
 
 ## Bucle
@@ -48,9 +49,39 @@ paso nombra un comando que no has usado, pide su esquema con `describe_command`.
      encaja, **no fuerces candidatos**: envía `data.candidates: []` y deja en el informe los filtros que usaste (y si
      ampliaste la búsqueda), los descartados con su motivo y los procesos que quedan por verificar; la empresa cerrará
      el radar sin elegir. En `prepare`, `data.opportunity_id`.
+   - En una **oferta pública**, `requirements` lleva `data.documents` (la lista de documentos del expediente que piden
+     las Bases: `{key, title, kind}`, `[]` si no hay Bases) y `needs` lleva `data.needs` con las cuatro claves
+     `consortium`, `key_personnel`, `inquiries`, `guarantee`, cada una `{needed, reason}` (y `flow_id` si abriste su
+     subflujo).
    - En el radar, el perfil de la empresa sale de `get_company_procurement_profile` (y del Cerebro, `search_brain`),
      además del `brief`; el plazo real de cada proceso, de sus `etapas` (ver la skill `buscar-oportunidades`).
 6. **Vuelve al paso 1** con el flujo que devolvió el reporte, hasta llegar a un paso de la empresa o al final.
+
+## La oferta pública: subflujos y expediente
+
+El producto final de un flujo de oferta pública es el **expediente** que la empresa carga en el SEACE.
+
+- **Subflujos.** En el paso «Lo que hace falta» recomienda en el chat lo que la empresa necesita (consorcio, personal
+  técnico, consultas y observaciones; la garantía de fiel cumplimiento es para después de ganar). Por cada necesidad
+  que el usuario acepte, ejecuta `start_subflow` (`parent_flow_id`, `kind`, `brief` y lo que dijo en
+  `user_confirmation`); si ya estaba abierto, se reutiliza. Los subflujos aparecen en `children` y en
+  `offer_package.subflows`, y se trabajan con este mismo bucle (`get_flow` con su id). No cambian la `revision` del
+  flujo padre: sigues reportando el paso con la que tenías.
+- **Documentos.** Cada documento se guarda con `save_offer_document` en el flujo que corresponde (los de la oferta en
+  la oferta; la promesa de consorcio o las cartas de compromiso en su subflujo): `key` igual a la de
+  `data.documents`, `title`, `kind`, el texto completo en `body_markdown` con los datos reales de la empresa y
+  `[COMPLETAR: …]` donde falte algo, y `status: "revisar"` cuando esté listo para la empresa. Guardar no cambia la
+  `revision`. Los pasos que redactan documentos solo se pueden reportar con el documento guardado.
+- **Qué falta.** `get_offer_package` (o `offer_package` de `get_flow`) trae `missing`, el checklist para el SEACE y las
+  fechas límite. Antes de reportar «Expediente de la oferta», que `missing` solo tenga documentos en `revisar`.
+- **Aprobar.** Aprobar un documento (`approve_offer_document`, con la `version` que el usuario leyó y su frase en
+  `user_confirmation`) o todo el expediente (decisión `approve` del paso de revisión) es de la **empresa**: muéstrale el
+  texto y pregúntale antes. Si cambias un documento ya aprobado, vuelve a quedar por revisar. Desde la revisión del
+  expediente hasta que la oferta se marca presentada, guardar responde 409 `in_review` (salvo el checklist en su
+  paso): si hay que cambiar algo, pídele a la empresa que devuelva el flujo (`send_back`).
+- **Comandos que aún no existan.** Si un paso nombra un comando que no aparece en `list_commands` (p. ej. los de
+  consorcio o personal técnico), haz lo mismo a mano: redacta el texto como documento con `save_offer_document` y
+  pregunta a la empresa con `ask_company`.
 
 ## Reglas
 

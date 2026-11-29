@@ -17,14 +17,16 @@ que se lee con `batch` (`mcp__plugin_linkcontrata_linkcontrata__batch`). Lectura
    usuario como `query`. Acota con `source`, `year`, `document_type`, `published_from` y
    `published_to` (AAAA-MM-DD) cuando el usuario hable de un tipo de norma, una entidad o un
    periodo (los valores salen de `list_regulatory_documents`). `top_k` va de 1 a 20; con
-   `min_similarity` (umbral 0–1) la respuesta se arma solo con los fragmentos que lo pasan. Si el usuario quiere ver los resultados en pantalla, usa
+   `min_similarity` (umbral 0–1) solo vuelven los fragmentos que lo pasan. Si el usuario quiere ver los resultados en pantalla, usa
    `show_command` con el mismo comando y argumentos.
-2. **Lee los fragmentos** devueltos: cada uno trae el documento de origen. Para el texto
+2. **Lee los fragmentos** devueltos (`extracts`, hasta 8): cada uno trae su `label` (p. ej. `D12-C3`) y el
+   documento de origen. LinkContrata no redacta la respuesta (`answer` llega null; sin fragmentos, un aviso fijo de que no hay
+   evidencia o de que la búsqueda semántica está caída): **razonas tú** sobre los fragmentos. Para el texto
    completo de una norma, lee `get_regulatory_document` con su id; para navegar/filtrar el
    catálogo (fuente, año, tipo), `list_regulatory_documents` (también con `batch`; varios
    documentos pueden ir en un mismo `batch`).
 3. **Responde citando la fuente.** Resume con base en los fragmentos recuperados y **cita**
-   el documento (título / id). No inventes artículos ni números: si el corpus no lo cubre,
+   cada afirmación con su `label` y el documento (título y enlace). No inventes artículos ni números: si el corpus no lo cubre,
    dilo y sugiere afinar la consulta.
 
 ## La Ley 32069 y su Reglamento

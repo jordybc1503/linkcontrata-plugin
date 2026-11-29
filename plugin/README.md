@@ -1,9 +1,11 @@
 # LinkContrata plugin (Claude Code)
 
-**Claude Code** plugin to control LinkContrata from your AI assistant: **create
-projects**, **promote them to the marketplace** and **search the Peruvian regulatory
-documentation** — all with **your authentication** and **your permissions** (the
-platform enforces the same per-company isolation and the same roles/plan as the web app).
+**LinkContrata powers your AI.** LinkContrata has no AI assistant of its own: the AI is yours (Claude, Codex,
+ChatGPT…), on your computer or in your account. This **Claude Code** plugin gives it LinkContrata's data and
+guidance: build your company's **Cerebro**, **find the public processes that fit it**, **work one application flow
+per process** until the offer your company uploads to the SEACE is ready (consortium, key personnel and documents
+included), and **read the regulations with their sources** — all with **your authentication** and **your
+permissions** (the platform enforces the same per-company isolation and the same roles/plan as the web app).
 
 It is LinkContrata's **agentic control layer**: it bundles skills + commands + agents +
 hooks around LinkContrata's vendor-neutral remote **MCP server** (`https://linkcontrata.lat/mcp`), which
@@ -24,7 +26,7 @@ ChatGPT / other ── MCP connector ────────┤
 | Component | Files | Purpose |
 |---|---|---|
 | **MCP server** | `.claude-plugin/plugin.json` → `mcpServers` | The remote server `https://linkcontrata.lat/mcp` (sign-in with LinkContrata): five tools — `list_commands`, `describe_command`, `batch` (reads), `show_command` (MCP Apps screens) and `execute` (writes) — that run every LinkContrata operation as a **command**. |
-| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (shortlist of opportunities that fit), `preparar-propuesta` (public offers), `postular-oportunidad-privada` (private offers), `trabajar-flujo` (AI flows), `armar-cerebro` (company Cerebro), `alertas-oportunidades` (daily opportunity alerts), `autenticacion`. |
+| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (shortlist of opportunities that fit), `preparar-propuesta` (public offers), `postular-oportunidad-privada` (private offers), `trabajar-flujo` (AI flows), `armar-cerebro` (company Cerebro), `alertas-oportunidades` (daily opportunity alerts), `personal-tecnico` (key technical staff + LinkedIn), `autenticacion`. |
 | **Commands** | `commands/*.md` | Shortcuts: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:crear-proyecto`, `/linkcontrata:promover-al-marketplace`, `/linkcontrata:buscar-normativa`. |
 | **Agents** | `agents/*.md` | `operador-linkcontrata` (management, read+write) and `analista-regulatorio` (read-only). |
 | **Hooks** | `hooks/hooks.json` + `hooks/*.sh` | Audit (PostToolUse logs usage) and session context (SessionStart). |
@@ -49,8 +51,10 @@ troubleshooting: the `autenticacion` skill.
 Reload (`/reload-plugins`), authenticate with `/mcp`, and try: *"search regulations about appeal deadlines
 for the award"* or *"promote my project 12 to the marketplace"*.
 
-> Without the plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. The npm
-> package `@linkcontrata/mcp` (stdio + `LINKCONTRATA_TOKEN`) is deprecated in favour of this remote server.
+> Without the plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. Codex:
+> `codex mcp add linkcontrata --url https://linkcontrata.lat/mcp` then `codex mcp login linkcontrata`. Claude
+> Desktop / claude.ai and ChatGPT: add a custom MCP connector with the same URL. The npm package
+> `@linkcontrata/mcp` (stdio + `LINKCONTRATA_TOKEN`) is deprecated in favour of this remote server.
 
 ## Preparing offers
 
@@ -98,10 +102,12 @@ the backend evolves behind it. It does **not** migrate anything yet: it lays the
 
 ## Español
 
-Plugin de **Claude Code** para controlar LinkContrata desde tu asistente de IA: **crea
-proyectos**, **promuévelos al marketplace** y **busca en la documentación regulatoria**
-peruana — todo con **tu autenticación** y **tus permisos** (la plataforma aplica el mismo
-aislamiento por empresa y los mismos roles/plan que la web).
+**LinkContrata potencia tu IA.** LinkContrata no tiene un asistente de IA propio: la IA es la tuya (Claude,
+Codex, ChatGPT…), en tu computadora o en tu cuenta. Este plugin de **Claude Code** le da los datos y la guía de
+LinkContrata: arma el **Cerebro** de tu empresa, **busca los procesos públicos que le convienen**, **trabaja un
+flujo de postulación por proceso** hasta tener lista la oferta que tu empresa carga en el SEACE (con consorcio,
+personal técnico y documentos) y **lee la normativa con sus fuentes** — todo con **tu autenticación** y **tus
+permisos** (la plataforma aplica el mismo aislamiento por empresa y los mismos roles/plan que la web).
 
 Es la **capa de control agéntica** de LinkContrata: empaqueta skills + comandos + agentes +
 hooks alrededor del **servidor MCP** remoto y vendor-neutral de LinkContrata (`https://linkcontrata.lat/mcp`),
@@ -112,7 +118,7 @@ que también funciona con otros asistentes compatibles con MCP (p. ej. ChatGPT v
 | Componente | Archivos | Para qué |
 |---|---|---|
 | **MCP server** | `.claude-plugin/plugin.json` → `mcpServers` | El servidor remoto `https://linkcontrata.lat/mcp` (inicio de sesión con LinkContrata): cinco herramientas — `list_commands`, `describe_command`, `batch` (lecturas), `show_command` (pantallas MCP Apps) y `execute` (escrituras) — que ejecutan cada operación de LinkContrata como un **comando**. |
-| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (lista corta de oportunidades que encajan), `preparar-propuesta` (ofertas públicas), `postular-oportunidad-privada` (ofertas privadas), `trabajar-flujo` (flujos con IA), `armar-cerebro` (Cerebro de la empresa), `alertas-oportunidades` (alertas diarias de oportunidades), `autenticacion`. |
+| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (lista corta de oportunidades que encajan), `preparar-propuesta` (ofertas públicas), `postular-oportunidad-privada` (ofertas privadas), `trabajar-flujo` (flujos con IA), `armar-cerebro` (Cerebro de la empresa), `alertas-oportunidades` (alertas diarias de oportunidades), `personal-tecnico` (personal técnico + LinkedIn), `autenticacion`. |
 | **Comandos** | `commands/*.md` | Atajos: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:crear-proyecto`, `/linkcontrata:promover-al-marketplace`, `/linkcontrata:buscar-normativa`. |
 | **Agentes** | `agents/*.md` | `operador-linkcontrata` (gestión, lectura+escritura) y `analista-regulatorio` (solo lectura). |
 | **Hooks** | `hooks/hooks.json` + `hooks/*.sh` | Auditoría (PostToolUse registra el uso) y contexto de sesión (SessionStart). |
@@ -137,7 +143,9 @@ Diagnóstico de errores: la skill `autenticacion`.
 Recarga (`/reload-plugins`), autentícate con `/mcp` y prueba: *"busca normas sobre plazos de apelación de la
 buena pro"* o *"promueve mi proyecto 12 al marketplace"*.
 
-> Sin el plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. El paquete npm
+> Sin el plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. Codex:
+> `codex mcp add linkcontrata --url https://linkcontrata.lat/mcp` y luego `codex mcp login linkcontrata`. Claude
+> Desktop / claude.ai y ChatGPT: agrega un conector MCP personalizado con la misma URL. El paquete npm
 > `@linkcontrata/mcp` (stdio + `LINKCONTRATA_TOKEN`) queda obsoleto en favor de este servidor remoto.
 
 ### Preparar ofertas

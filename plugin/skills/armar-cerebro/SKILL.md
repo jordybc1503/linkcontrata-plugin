@@ -16,14 +16,17 @@ oferta salen mejor cuando el asistente cita lo que la empresa **acredita**, no l
 | Comando | Herramienta | Para qué |
 |---|---|---|
 | `get_brain_context` | `batch` | Portada, índice de páginas (sin cuerpos) y si puedes editar. **Empieza siempre aquí.** |
+| `get_brain_readiness` | `batch` | Qué le falta al Cerebro y a los datos del postor para buscar y postular bien (`checks`, `template`, `suggestions`). |
 | `get_brain_schema` | `batch` | Tipos de nodo y relación que ya usa la empresa: reutilízalos. |
 | `search_brain` · `get_brain_page` · `get_brain_neighbors` | `batch` | Buscar, leer una página, recorrer el grafo. |
 | `import_brain` | `execute` | Guardar en **una transacción** nodos, relaciones y páginas nuevas. |
 | `update_brain_page` | `execute` | Editar una página con `expected_version` (nunca pisa la edición de otro). |
+| `get_bidder_profile` · `update_bidder_profile` · `add_bidder_experience` | `batch` / `execute` | Los datos del postor (RNP, representante legal, experiencias): los mismos hechos que el Cerebro, en forma estructurada. |
 
 ## Pasos
 
-1. **Orientarte** (un solo `batch`): `whoami`, `get_brain_context`, `get_brain_schema`. Anota qué páginas y tipos ya existen.
+1. **Orientarte** (un solo `batch`): `whoami`, `get_brain_context`, `get_brain_schema`, `get_brain_readiness` y
+   `get_bidder_profile`. Anota qué páginas y tipos ya existen y qué `checks` fallan: es tu lista de trabajo.
 2. **Leer la fuente** que da el usuario (archivos locales, su web, una conversación). Extrae solo hechos con respaldo:
    - **Empresa**: razón social, RUC, rubros/servicios, regiones, tamaño (MYPE), RNP (capítulos y vigencia).
    - **Experiencia**: cliente, objeto, monto, fechas, conformidad (¿hay acta/constancia?).
@@ -36,11 +39,24 @@ oferta salen mejor cuando el asistente cita lo que la empresa **acredita**, no l
      actualiza el nodo en vez de duplicarlo. La respuesta trae las keys finales.
    - reutiliza los tipos de `get_brain_schema` (`Cliente`, `Obra`, `Persona`, `Certificación`…).
    - en las páginas, `source_label` = de dónde salió (p. ej. «Brochure 2026.pdf», «web linkcontrata.lat», «conversación
-     28-nov») y `[[key|texto]]` para enlazar nodos. Una página por tema: «Quiénes somos», «Servicios», «Experiencia»,
-     «Equipo», «Certificaciones y RNP», «Precios de referencia».
-5. **Editar** una página existente: lee su versión con `get_brain_page` y usa `update_brain_page` con `expected_version`.
+     28-nov») y `[[key|texto]]` para enlazar nodos. Una página por tema; las mínimas (el `template` de
+     `get_brain_readiness`): «Quiénes somos», «Servicios y productos», «Experiencia», «Equipo y personal clave»,
+     «Registros y certificaciones»; luego las que sirvan (p. ej. «Precios de referencia»).
+   - **Servicios**: un nodo de tipo `Servicio` (o `Producto`, `Especialidad`) por cada cosa que la empresa vende o
+     ejecuta, con `props.palabras_clave` = las palabras con que **las entidades** lo piden en el SEACE, separadas por
+     comas (p. ej. `"chatbot, asistente virtual, agente conversacional, mesa de ayuda"`). Es lo que usa
+     `find_opportunities_for_me`: cada palabra clave encuentra los procesos que la contienen entera. Propónselas al
+     usuario y guárdalas solo si las confirma.
+   - **Clientes**: nodo `Cliente` con la razón social como figura en el SEACE: el ranking avisa cuando una entidad ya
+     te contrató.
+   - **Obras / proyectos**: nodo `Obra` o `Proyecto` con `props.cliente`, monto y fechas.
+5. **Datos del postor** (lo mismo, estructurado, para postular): con lo que el usuario confirme, el RNP
+   (capítulos, estado, vigencia) y el representante legal van a `update_bidder_profile`, y cada contrato ejecutado a
+   `add_bidder_experience` (la `specialty` con las mismas palabras que el servicio). Las `suggestions` del check
+   `experiencias` de `get_brain_readiness` dicen qué está en un lado y no en el otro.
+6. **Editar** una página existente: lee su versión con `get_brain_page` y usa `update_brain_page` con `expected_version`.
    Si responde *version_conflict*, vuelve a leerla y fusiona; no sobrescribas.
-6. **Cerrar**: di qué se guardó, qué faltó (y a quién pedírselo) y recuerda que las páginas nuevas **nacen sin indexar**:
+7. **Cerrar**: vuelve a pedir `get_brain_readiness`, di qué se guardó, qué falta (y a quién pedírselo) y recuerda que las páginas nuevas **nacen sin indexar**:
    una persona las revisa y enciende *Búsqueda (RAG)* en la web (Cerebro → Documentos) para que `search_brain` las encuentre.
 
 ## Reglas
