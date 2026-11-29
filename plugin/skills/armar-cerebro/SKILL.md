@@ -58,6 +58,8 @@ oferta salen mejor cuando el asistente cita lo que la empresa **acredita**, no l
    Si responde *version_conflict*, vuelve a leerla y fusiona; no sobrescribas.
 7. **Cerrar**: vuelve a pedir `get_brain_readiness`, di qué se guardó, qué falta (y a quién pedírselo) y recuerda que las páginas nuevas **nacen sin indexar**:
    una persona las revisa y enciende *Búsqueda (RAG)* en la web (Cerebro → Documentos) para que `search_brain` las encuentre.
+8. **Mantenerlo al día**: el Cerebro envejece (RNP y poderes que vencen, páginas sin revisar, lo que dejan los flujos al
+   presentar una oferta o conocer el resultado). Para revisarlo y actualizarlo después, usa la skill `actualizar-cerebro`.
 
 ## Reglas
 
