@@ -26,6 +26,20 @@ el usuario confirma y tú guardas**.
 | `update_bidder_profile` · `add_bidder_experience` | `execute` | Nueva vigencia del RNP o del poder; una experiencia **con contrato y conformidad**. |
 | `resolve_brain_suggestion` | `execute` | Cerrar una sugerencia de un flujo: `done` (guardado) o `dismissed` (el usuario no quiere guardar nada). |
 
+## Si tu IA tiene Google Drive o Gmail conectados
+
+LinkContrata no lee el Drive ni el correo de la empresa: si tú (la IA) tienes **tus propios conectores** de Google Drive o
+Gmail activos en esta conversación, úsalos como fuente, siempre con el permiso del usuario:
+
+- **Drive:** pregúntale en qué carpeta están el folleto, la constancia del RNP, la vigencia de poderes, los contratos y las
+  actas de conformidad; léelos de ahí en vez de pedirle que los copie. Cita el archivo (nombre y enlace) como fuente.
+- **Gmail:** busca, solo si el usuario lo autoriza, órdenes de compra o de servicio, contratos y conformidades recientes
+  (p. ej. «orden de servicio», «conformidad», «buena pro»). No guardes datos personales ni el contenido de los correos:
+  solo el hecho que respaldan (cliente, objeto, monto, fechas).
+- Lo que saques de ahí pasa por las mismas reglas: muéstraselo al usuario y guarda solo lo que confirme.
+
+Si no tienes esos conectores, pídele al usuario los archivos o el texto; no le pidas contraseñas ni accesos.
+
 ## Pasos
 
 1. **Orientarte** (un solo `batch`): `get_brain_readiness`, `get_brain_context`, `get_bidder_profile` y

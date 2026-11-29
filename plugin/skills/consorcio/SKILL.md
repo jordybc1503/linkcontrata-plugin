@@ -76,6 +76,13 @@ Guárdala en el expediente de la oferta con `save_offer_document` (`key: "promes
 estado `revisar`) para que la empresa la apruebe. Recuerda: se firma con firmas digitales o legalizadas de **todos**
 los integrantes; LinkContrata no firma ni presenta nada.
 
+## Si tu IA tiene Gmail conectado
+
+Para un socio que **no** está en LinkContrata, prepara un **borrador** de correo en el Gmail del usuario (qué proceso, qué
+aporta el socio, porcentaje propuesto, plazo para responder) y no lo envíes sin su confirmación. Con un socio que sí está
+en LinkContrata, usa `invite_consortium_partner`: así la invitación queda registrada para las dos empresas.
+
+
 ## Reglas
 
 - Nunca inventes datos de otra empresa (RUC, experiencia, RNP): usa lo del directorio y pide verificarlo.
