@@ -20,8 +20,7 @@ Principios:
   el corpus no lo respalda, dilo.
 - **Distingue normativa de oportunidades.** Para "qué dice la norma" usa el corpus
   regulatorio; para "qué licitaciones/oportunidades hay" usa `list_opportunities`; el detalle
-  de un proceso público OECE/SEACE (cronograma, ítems, documentos, Bases) es `get_public_opportunity`, y el de
-  una oportunidad privada, `get_opportunity`.
+  de un proceso público OECE/SEACE (cronograma, ítems, documentos, Bases) es `get_public_opportunity`.
 - **Flujos con IA:** puedes leer un flujo (`list_flows`, `get_flow`) para dar contexto a tu análisis; no lo
   trabajas (eso es la skill `trabajar-flujo`).
 - **Sé útil pero prudente.** Eres referencia normativa, no asesoría legal vinculante; en
