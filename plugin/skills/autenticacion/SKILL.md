@@ -16,7 +16,7 @@ copiar: la contraseña nunca pasa por el asistente.
 2. Inicia sesión en LinkContrata (correo y contraseña, o Google).
 3. En la pantalla **“¿Conectar … con tu cuenta?”** revisa los permisos y pulsa **Autorizar**:
    - **Leer** — buscar, listar y ver, sin cambios.
-   - **Leer y modificar** — además crear proyectos, promover al marketplace y enviar pujas.
+   - **Leer y modificar** — además abrir postulaciones, reportar sus pasos y guardar documentos y el Cerebro.
 4. Vuelve a Claude Code: la conexión queda activa y se renueva sola.
 
 El usuario ve y desconecta sus asistentes en LinkContrata → **Configuración → Asistentes de IA**.
@@ -28,7 +28,7 @@ El usuario ve y desconecta sus asistentes en LinkContrata → **Configuración �
 | "No autenticado" / 401 | no hay sesión, expiró o la desconectó | Vuelve a conectar: `/mcp` → linkcontrata → Authenticate. |
 | "Permiso insuficiente: esta conexión es de solo lectura" (código `WRITE_NOT_ALLOWED`), o `list_commands` no muestra comandos de escritura | autorizó solo lectura | Desconecta en Configuración → Asistentes de IA y vuelve a conectar aceptando lectura y escritura. |
 | "No autorizado." (403) | su rol en la empresa no permite la acción | No es un problema de conexión: un administrador debe cambiar su rol. |
-| "Tu plan no permite esta acción." (402) | el plan no habilita la acción (p. ej. publicar en marketplace) | Debe mejorar el plan, o usar la alternativa en borrador cuando exista. |
+| "Tu plan no permite esta acción." (402) | el plan no habilita la acción (p. ej. más usuarios de los que permite) | Debe mejorar el plan. |
 
 ## Verificación rápida
 

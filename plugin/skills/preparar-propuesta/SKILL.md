@@ -8,8 +8,7 @@ allowed-tools: mcp__plugin_linkcontrata_linkcontrata__list_commands, mcp__plugin
 # Preparar propuesta para un proceso público (OECE/SEACE)
 
 **La oferta de un proceso público se presenta en el SEACE, con el usuario del RNP de la empresa. LinkContrata no la
-envía:** esta skill deja todo listo para que el usuario la presente. (Las oportunidades **privadas** se postulan dentro
-de LinkContrata; para esas no uses esta skill.)
+envía:** esta skill deja todo listo para que el usuario la presente.
 
 ## Si hay un flujo con IA
 

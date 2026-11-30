@@ -1,6 +1,6 @@
 ---
 name: buscar-oportunidades
-description: Find public (OECE/SEACE) and private LinkContrata opportunities that fit the company — read its procurement profile and Cerebro, search with filters, drop what it cannot meet, qualify the rest with evidence and regulations, and return a short list with the reason and the real deadline of each. Use it when the user asks "¿a qué puedo postular?", "busca oportunidades para mi empresa", "find tenders for us" or wants a shortlist. · Busca oportunidades públicas (OECE/SEACE) y privadas de LinkContrata que encajen con la empresa (lee su perfil de compras y su Cerebro, busca con filtros, descarta lo que no puede cumplir, califica el resto con evidencia y normativa y devuelve una lista corta con el porqué y el plazo real de cada una). Úsala cuando el usuario pregunte «¿a qué puedo postular?», «busca oportunidades para mi empresa» o quiera una lista corta.
+description: Find public (OECE/SEACE) opportunities that fit the company — read its procurement profile and Cerebro, search with filters, drop what it cannot meet, qualify the rest with evidence and regulations, and return a short list with the reason and the real deadline of each. Use it when the user asks "¿a qué puedo postular?", "busca oportunidades para mi empresa", "find tenders for us" or wants a shortlist. · Busca oportunidades públicas (OECE/SEACE) que encajen con la empresa (lee su perfil de compras y su Cerebro, busca con filtros, descarta lo que no puede cumplir, califica el resto con evidencia y normativa y devuelve una lista corta con el porqué y el plazo real de cada una). Úsala cuando el usuario pregunte «¿a qué puedo postular?», «busca oportunidades para mi empresa» o quiera una lista corta.
 argument-hint: "[rubro, región o necesidad (opcional)]"
 allowed-tools: mcp__plugin_linkcontrata_linkcontrata__list_commands, mcp__plugin_linkcontrata_linkcontrata__describe_command, mcp__plugin_linkcontrata_linkcontrata__batch, mcp__plugin_linkcontrata_linkcontrata__show_command, mcp__plugin_linkcontrata_linkcontrata__execute
 ---
@@ -23,10 +23,10 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
    igual busca por ellas (paso 2); si tampoco, pregunta qué hace la empresa y sigue por el camino manual. Avisa (sin frenar) de los otros `checks` con `ok: false`, sobre todo los bloqueantes: RNP,
    representante legal, experiencias. Si `palabras_clave` falla, propón al usuario las palabras con que las entidades
    piden sus servicios (afinan mucho la búsqueda) y guárdalas con `import_brain` cuando las confirme.
-2. **Ranking**: `list_recommendations` es la lista guardada de la empresa (públicas y privadas abiertas, con su
+2. **Ranking**: `list_recommendations` es la lista guardada de la empresa (procesos públicos abiertos, con su
    `status` y el feedback de la empresa; `meta.empty_reason` dice por qué está vacía y `meta.readiness` qué le falta
    al Cerebro); si su `meta.refreshed_at` es de otro día o acabas de cambiar el Cerebro, `refresh_recommendations`
-   por `execute`. `find_opportunities_for_me` (`limit` hasta 30) es el mismo ranking en vivo, solo públicas, tal
+   por `execute`. `find_opportunities_for_me` (`limit` hasta 30) es el mismo ranking en vivo, tal
    como tú ves el Cerebro. Ambos devuelven procesos ABIERTOS para postular con
    `fit_score`, `reasons` (cada una cita el nodo `[[key]]` y las páginas del Cerebro de donde sale), `blockers` (RNP del
    capítulo que pide el proceso, experiencia, monto sobre el máximo del perfil, registro que cierra en < 48 h, cada uno
@@ -50,8 +50,8 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
 
 ## Camino manual: con filtros
 
-Úsalo cuando el usuario pide un rubro que el Cerebro no tiene, quiere oportunidades privadas de LinkContrata, o
-`find_opportunities_for_me` no devuelve nada y quieres ampliar.
+Úsalo cuando el usuario pide un rubro que el Cerebro no tiene o `find_opportunities_for_me` no devuelve nada y quieres
+ampliar.
 
 ### Pasos
 
@@ -62,13 +62,11 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
    Si el perfil está vacío y el usuario no dio un rubro, **pregúntale** qué hace la empresa, dónde y por cuánto; no
    supongas.
 2. **Busca** con `list_opportunities`, varias búsquedas en un `batch`:
-   - públicas: `type: "public"`, `query` con las palabras del rubro (y sinónimos), `department` (el nombre exacto como
+   - `query` con las palabras del rubro (y sinónimos), `department` (el nombre exacto como
      sale en los resultados, p. ej. `LIMA`; es el domicilio de la entidad, no el lugar de ejecución: úsalo como una
      búsqueda más, no como la única), `main_category` (OCDS: `goods`, `services`, `works`),
      `sort` (`relevance` si hay `query`, si no `published_desc`) e `items` (hasta 100); por defecto solo salen los
      procesos en curso;
-   - privadas, en otra búsqueda: `type: "private"` solo con `query` (con `department` o `main_category` el feed deja
-     fuera las privadas, y con `type: "private"` esos filtros no aplican);
    - una búsqueda por rubro y región del perfil; si no sale nada, amplía (sin región, sinónimos) y dilo.
 3. **Descarta por requisitos** antes de leer a fondo: fuera de rubro, monto (`estimated_value`) fuera del
    rango del perfil o muy por encima de la experiencia declarada. Anota cada descarte con su motivo. El plazo y los
@@ -88,7 +86,6 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
    - Solo «Invitación», sin Registro ni etapas de contratación menor (contratación directa, adjudicación abreviada):
      solo para invitados; descártalo.
    - Sin `etapas`: «fechas por confirmar en el SEACE»; no inventes un cierre.
-   Para una oportunidad privada, el plazo es su `deadline_at` y se postula dentro de LinkContrata.
 5. **Califica con evidencia.** Contrasta lo que piden (ítems y las Bases: con `source_document.sections` lee solo la sección que
    decide —requisitos de calificación, experiencia, objeto— con `get_bases_section` (`id`, `section`), en un `batch`
    para varios procesos; sin secciones, el `source_document.text`; vacío con `scanned: true` = Bases escaneadas aún sin OCR) con el
@@ -105,9 +102,8 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
 
 - Nunca inventes montos, RUC, experiencia, inscripción en el RNP ni artículos de normas; lo que no sepas, pregúntalo o
   márcalo por confirmar.
-- No postules, no publiques y no abras flujos sin que el usuario lo pida y lo confirme (`start_offer_flows` lleva su
-  `user_confirmation`); para preparar una oferta pública usa `preparar-propuesta` / `trabajar-flujo`, y para una
-  privada `postular-oportunidad-privada`.
+- No postules ni abras flujos sin que el usuario lo pida y lo confirme (`start_offer_flows` lleva su
+  `user_confirmation`); para preparar una oferta usa `preparar-propuesta` / `trabajar-flujo`.
 - Un `blocker` no es un descarte automático: explícaselo al usuario (p. ej. «el RNP de servicios no figura en tus datos
   del postor») y deja que decida; muchos se resuelven (registrar el RNP, un consorcio, otra experiencia).
 - Si el usuario quiere ver los resultados en pantalla, usa `show_command` con `list_opportunities`.

@@ -8,17 +8,15 @@ allowed-tools: mcp__plugin_linkcontrata_linkcontrata__list_commands, mcp__plugin
 # Trabajar un flujo con IA
 
 Un **flujo** es un trabajo con pasos fijos. Los pasos de la **IA** los haces tú; los de la **empresa** (confirmar,
-postular o no, aprobar, marcar enviado o publicado, adjudicar) los decide el usuario: **se lo preguntas en el chat** y,
+postular o no, aprobar, marcar presentada en el SEACE) los decide el usuario: **se lo preguntas en el chat** y,
 con su respuesta, los haces con `decide_flow_step` (o `cancel_flow`) enviando lo que dijo en `user_confirmation`.
 LinkContrata impone el orden, rechaza una decisión sin esa confirmación y deja en el historial quién decidió, qué dijo
-y que fue por el asistente. Lo que el servidor **no** impide es que uses los comandos del marketplace por fuera del
-flujo; eso lo prohíbe esta skill (ver Reglas).
+y que fue por el asistente.
 
-Todo se hace con comandos de LinkContrata: las lecturas (`get_flow`, `list_flows`, `list_my_opportunities`,
+Todo se hace con comandos de LinkContrata: las lecturas (`get_flow`, `list_flows`,
 `get_public_opportunity`, `get_offer_package`, `get_offer_document`, `search_regulations`…) van por `batch`, y puedes
 juntar varias en una llamada; lo que escribe (`start_flow`, `start_offer_flows`, `start_subflow`, `submit_flow_step`,
-`ask_company`, `save_offer_document`, `approve_offer_document`, `decide_flow_step`, `cancel_flow`,
-`create_opportunity`) va por `execute`, de uno en uno. Si un
+`ask_company`, `save_offer_document`, `approve_offer_document`, `decide_flow_step`, `cancel_flow`) va por `execute`, de uno en uno. Si un
 paso nombra un comando que no has usado, pide su esquema con `describe_command`.
 
 ## Bucle
@@ -36,9 +34,7 @@ paso nombra un comando que no has usado, pide su esquema con `describe_command`.
    decidir en la web: `https://linkcontrata.lat/flujos/<id>`.
 4. **Si el paso actual es de la IA** (`actor: "ai"`): haz lo que dice su `instruction` con los comandos que nombra,
    leyendo antes los informes de los pasos anteriores y el historial (`events`): respuestas a tus preguntas y, si el
-   paso fue devuelto (`sent_back`), la nota de qué corregir. Para una oportunidad privada usa el campo `opportunity`
-   de `get_flow` (no `get_opportunity`); en los pasos de enviar y seguimiento de una oferta privada, la postulación
-   de tu empresa está en `own_bid`; para el paso de ofertas recibidas, el campo `bids`.
+   paso fue devuelto (`sent_back`), la nota de qué corregir. El proceso está en `public_opportunity` de `get_flow`.
 5. **Repórtalo** con `execute` (`command: "submit_flow_step"`), con estos `args`:
    - `id`, `position` = `current_position` y la `revision` de `get_flow`;
    - `report`: 40 a 8 000 caracteres, en Markdown;
@@ -93,30 +89,15 @@ El producto final de un flujo de oferta pública es el **expediente** que la emp
   su experiencia facturada ni sus constancias. Para elegibilidad y requisitos pídelos con `ask_company`; nunca los
   supongas.
 - **Nunca inventes datos** (montos, RUC, experiencia, artículos de normas). Cita la fuente de cada dato.
-- **Enviar, publicar o promover solo con confirmación explícita**: `submit_bid` (enviar una postulación),
-  `publish_opportunity` (publicar una oportunidad) y `promote_project_to_marketplace` los ejecutas con `execute` solo
-  después de mostrarle al usuario qué se va a enviar o publicar y que diga que sí; luego marca el paso del flujo con
-  `decide_flow_step` (`done`) con su frase. Una oferta a un proceso público se presenta en el SEACE, no en LinkContrata:
-  prepárala y guíalo paso a paso.
-- **Paso `prepare`: un solo borrador por flujo.** Antes de crear nada, busca si ya existe uno:
-  1. en `get_flow`: el campo `opportunity`; en los `events` de tipo `report`, `body.data.opportunity_id`; en los de
-     tipo `sent_back`, `body.cleared.opportunity_id` (o la entrada del paso `prepare` en `body.reset`);
-  2. en `list_my_opportunities` (muestra los borradores de tu empresa, solo las 100 más recientes; `list_opportunities`
-     no, solo las publicadas), uno en `draft` con el título y el paquete de este flujo.
-  Reúsalo (repórtalo en `data.opportunity_id`) **solo si coincide claramente** con el alcance aprobado de este flujo;
-  si hay varios candidatos o dudas, pregunta con `ask_company` en vez de elegir. Un borrador ya enlazado a otro flujo
-  abierto no sirve: el servidor lo rechaza. Si no hay ninguno, confírmalo con el usuario y crea **uno** en borrador con
-  `execute` (`create_opportunity`; `package_id` de `list_packages`, `deadline_at` y el presupuesto aprobado; necesita una cuenta
-  de administrador o gestor). Nunca crees un segundo borrador en el mismo intento ni a ciegas: si un intento anterior
-  falló o no viste su respuesta (tiempo de espera, respuesta perdida), búscalo en `get_flow` y `list_my_opportunities`
-  y usa el que se haya creado; si no lo encuentras, pregunta con `ask_company` antes de crear otro.
+- **La oferta se presenta en el SEACE, no en LinkContrata**: prepárala y guía al usuario paso a paso; cuando diga que
+  la presentó, marca el paso del flujo con `decide_flow_step` (`done`) con su frase.
 - **Si la API dice que el flujo cambió** (`stale`, «vuelve a leerlo»): no reintentes sin más con la `revision` nueva.
   Vuelve a leer `get_flow` y mira los últimos `events`: si alguien devolvió el paso (`sent_back`, aunque sea la misma
   posición), lo reportó desde la web o respondió una pregunta, lee la nota o la respuesta, rehaz lo que cambió y solo
   entonces reporta con la `revision` vigente. Si el paso actual ya es otro, empieza el bucle de nuevo. Si la API dice
   que el paso lo decide la empresa, sigue el paso 3 (pregúntale al usuario).
 - Para abrir un flujo nuevo ejecuta `start_flow` con `execute` (confirma antes con el usuario); si ya hay uno abierto para esa
-  oportunidad la API lo dice: búscalo con `list_flows` (`state: "open"`) y trabaja ese.
+  proceso la API lo dice: búscalo con `list_flows` (`state: "open"`) y trabaja ese.
 - Reportar y preguntar necesitan el conector con permiso de **lectura y escritura**; si falla por permisos, ve la
   skill `autenticacion`.
 

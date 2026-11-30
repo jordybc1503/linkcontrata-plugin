@@ -26,9 +26,9 @@ ChatGPT / other ── MCP connector ────────┤
 | Component | Files | Purpose |
 |---|---|---|
 | **MCP server** | `.claude-plugin/plugin.json` → `mcpServers` | The remote server `https://linkcontrata.lat/mcp` (sign-in with LinkContrata): five tools — `list_commands`, `describe_command`, `batch` (reads), `show_command` (MCP Apps screens) and `execute` (writes) — that run every LinkContrata operation as a **command**. |
-| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (shortlist of opportunities that fit), `preparar-propuesta` (public offers), `postular-oportunidad-privada` (private offers), `trabajar-flujo` (AI flows), `armar-cerebro` (company Cerebro), `actualizar-cerebro` (keep the Cerebro up to date), `alertas-oportunidades` (daily opportunity alerts), `personal-tecnico` (key technical staff + LinkedIn), `autenticacion`. |
-| **Commands** | `commands/*.md` | Shortcuts: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:crear-proyecto`, `/linkcontrata:promover-al-marketplace`, `/linkcontrata:buscar-normativa`. |
-| **Agents** | `agents/*.md` | `operador-linkcontrata` (management, read+write) and `analista-regulatorio` (read-only). |
+| **Skills** | `skills/*/SKILL.md` | Workflows: `buscar-normativa-regulatoria`, `buscar-oportunidades` (shortlist of opportunities that fit), `postular-procesos` (apply to several public processes), `preparar-propuesta` (public offers), `consorcio` (consortium), `trabajar-flujo` (AI flows), `armar-cerebro` (company Cerebro), `actualizar-cerebro` (keep the Cerebro up to date), `alertas-oportunidades` (daily opportunity alerts), `personal-tecnico` (key technical staff + LinkedIn), `autenticacion`. |
+| **Commands** | `commands/*.md` | Shortcuts: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:buscar-normativa`. |
+| **Agents** | `agents/*.md` | `operador-linkcontrata` (applications, read+write) and `analista-regulatorio` (read-only). |
 | **Hooks** | `hooks/hooks.json` + `hooks/*.sh` | Audit (PostToolUse logs usage) and session context (SessionStart). |
 
 ## Authentication: sign in with LinkContrata
@@ -49,7 +49,7 @@ troubleshooting: the `autenticacion` skill.
 ```
 
 Reload (`/reload-plugins`), authenticate with `/mcp`, and try: *"search regulations about appeal deadlines
-for the award"* or *"promote my project 12 to the marketplace"*.
+for the award"* or *"which public processes fit my company?"*.
 
 > Without the plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. Codex:
 > `codex mcp add linkcontrata --url https://linkcontrata.lat/mcp` then `codex mcp login linkcontrata`. Claude
@@ -65,29 +65,17 @@ for the award"* or *"promote my project 12 to the marketplace"*.
   **eligibility** against the regulations (RNP, impediments), drafts the **quotation, cover letter and sworn
   declarations** with your company data (unknowns as `[completar]`) and a final checklist. **You present it in the
   SEACE** — LinkContrata does not submit public offers.
-- **Private opportunity (published by a company in LinkContrata)** → skill `postular-oportunidad-privada`: what
-  reads the items to quote (`list_opportunity_quote_items`), proposes prices per item and a cover note, saves the
-  draft with `save_bid_draft` and sends it with `submit_bid` only after your explicit confirmation.
 
 ## AI flows (Flujos con IA)
 
-A **flow** is a piece of company work with fixed steps (find opportunities, offer to a public process, offer to a
-private opportunity, publish an opportunity). The AI does its steps and leaves a report with sources; a person decides
-the company steps in the web (go / no-go, approve, mark as sent or published, award). Say *"Trabaja el flujo 14"* or
+A **flow** is a piece of company work with fixed steps (find opportunities, or an offer to a public process with its
+subflows: consortium, key personnel, inquiries, guarantee). The AI does its steps and leaves a report with sources; a
+person decides the company steps (go / no-go, approve, mark as presented in the SEACE). Say *"Trabaja el flujo 14"* or
 run `/linkcontrata:trabajar-flujo 14`: skill `trabajar-flujo` reads the flow (`get_flow`), does the current AI step,
 reports it (`submit_flow_step`), asks the company when something is unclear (`ask_company`) and stops when it is the
-company's turn. No command can decide a company step (the server refuses it from a token). The server does not stop the marketplace
-commands (send a bid, publish or promote an opportunity) outside a flow; the skill tells the assistant not to use them
-while working one — a person does those on the web.
+company's turn. A company step decided from the chat needs the user's words in `user_confirmation` (kept in the
+flow's history).
 Guide: https://linkcontrata.lat/ayuda/flujos-con-ia
-
-## Marketplace: two different things
-
-- **Claude Code marketplace** = the plugin catalog (`.claude-plugin/marketplace.json`),
-  how you distribute/install THIS plugin.
-- **LinkContrata marketplace** = the business marketplace where opportunities are
-  published and companies bid. "Promote to the marketplace" refers to **this one** (the
-  `promote_project_to_marketplace` command).
 
 ## Philosophy (toward microservices)
 
@@ -118,9 +106,9 @@ que también funciona con otros asistentes compatibles con MCP (p. ej. ChatGPT v
 | Componente | Archivos | Para qué |
 |---|---|---|
 | **MCP server** | `.claude-plugin/plugin.json` → `mcpServers` | El servidor remoto `https://linkcontrata.lat/mcp` (inicio de sesión con LinkContrata): cinco herramientas — `list_commands`, `describe_command`, `batch` (lecturas), `show_command` (pantallas MCP Apps) y `execute` (escrituras) — que ejecutan cada operación de LinkContrata como un **comando**. |
-| **Skills** | `skills/*/SKILL.md` | Workflows: `crear-proyecto`, `promover-proyecto-al-marketplace`, `buscar-normativa-regulatoria`, `buscar-oportunidades` (lista corta de oportunidades que encajan), `preparar-propuesta` (ofertas públicas), `postular-oportunidad-privada` (ofertas privadas), `trabajar-flujo` (flujos con IA), `armar-cerebro` (Cerebro de la empresa), `actualizar-cerebro` (mantener el Cerebro al día), `alertas-oportunidades` (alertas diarias de oportunidades), `personal-tecnico` (personal técnico + LinkedIn), `autenticacion`. |
-| **Comandos** | `commands/*.md` | Atajos: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:crear-proyecto`, `/linkcontrata:promover-al-marketplace`, `/linkcontrata:buscar-normativa`. |
-| **Agentes** | `agents/*.md` | `operador-linkcontrata` (gestión, lectura+escritura) y `analista-regulatorio` (solo lectura). |
+| **Skills** | `skills/*/SKILL.md` | Workflows: `buscar-normativa-regulatoria`, `buscar-oportunidades` (lista corta de oportunidades que encajan), `postular-procesos` (postular a varios procesos públicos), `preparar-propuesta` (ofertas públicas), `consorcio` (consorcio), `trabajar-flujo` (flujos con IA), `armar-cerebro` (Cerebro de la empresa), `actualizar-cerebro` (mantener el Cerebro al día), `alertas-oportunidades` (alertas diarias de oportunidades), `personal-tecnico` (personal técnico + LinkedIn), `autenticacion`. |
+| **Comandos** | `commands/*.md` | Atajos: `/linkcontrata:estado`, `/linkcontrata:preparar-oferta`, `/linkcontrata:trabajar-flujo`, `/linkcontrata:buscar-normativa`. |
+| **Agentes** | `agents/*.md` | `operador-linkcontrata` (postulaciones, lectura+escritura) y `analista-regulatorio` (solo lectura). |
 | **Hooks** | `hooks/hooks.json` + `hooks/*.sh` | Auditoría (PostToolUse registra el uso) y contexto de sesión (SessionStart). |
 
 ### Autenticación: inicia sesión con LinkContrata
@@ -141,7 +129,7 @@ Diagnóstico de errores: la skill `autenticacion`.
 ```
 
 Recarga (`/reload-plugins`), autentícate con `/mcp` y prueba: *"busca normas sobre plazos de apelación de la
-buena pro"* o *"promueve mi proyecto 12 al marketplace"*.
+buena pro"* o *"¿a qué procesos públicos puede postular mi empresa?"*.
 
 > Sin el plugin: `claude mcp add --transport http linkcontrata https://linkcontrata.lat/mcp`. Codex:
 > `codex mcp add linkcontrata --url https://linkcontrata.lat/mcp` y luego `codex mcp login linkcontrata`. Claude
@@ -157,28 +145,16 @@ buena pro"* o *"promueve mi proyecto 12 al marketplace"*.
   **elegibilidad** con la normativa (RNP, impedimentos), redacta la **cotización, la carta de presentación y las
   declaraciones juradas** con los datos de tu empresa (lo desconocido va como `[completar]`) y un checklist final.
   **La presentas tú en el SEACE**: LinkContrata no envía ofertas públicas.
-- **Oportunidad privada (publicada por una empresa en LinkContrata)** → skill `postular-oportunidad-privada`: qué
-  lee las partidas a cotizar (`list_opportunity_quote_items`), te propone precios por partida y la nota de
-  presentación, guarda el borrador con `save_bid_draft` y la envía con `submit_bid` solo con tu confirmación explícita.
 
 ### Flujos con IA
 
-Un **flujo** es un trabajo de la empresa con pasos fijos (buscar oportunidades, oferta a un proceso público, oferta a
-una oportunidad privada, publicar una oportunidad). La IA hace sus pasos y deja un informe con fuentes; una persona
-decide los pasos de la empresa (postular o no, aprobar, marcar enviado o publicado, adjudicar), en la web o en el chat. Di
+Un **flujo** es un trabajo de la empresa con pasos fijos (buscar oportunidades, o la oferta a un proceso público con sus
+subflujos: consorcio, personal técnico, consultas, garantía). La IA hace sus pasos y deja un informe con fuentes; una
+persona decide los pasos de la empresa (postular o no, aprobar, marcar presentada en el SEACE), en la web o en el chat. Di
 *«Trabaja el flujo 14»* o usa `/linkcontrata:trabajar-flujo 14`: la skill `trabajar-flujo` lee el flujo (`get_flow`),
 hace el paso actual de la IA, lo reporta (`submit_flow_step`), pregunta a la empresa si algo no está claro
 (`ask_company`) y, cuando le toca a la empresa, te pregunta y registra tu decisión con `decide_flow_step` (el servidor
-exige tu confirmación en `user_confirmation` y la guarda en el historial). Enviar una postulación, publicar o promover
-una oportunidad también se hace desde el chat, solo después de que lo confirmes. Guía: https://linkcontrata.lat/ayuda/flujos-con-ia
-
-### Marketplace: dos cosas distintas
-
-- **Marketplace de Claude Code** = el catálogo de plugins (`.claude-plugin/marketplace.json`),
-  cómo distribuyes/instalas ESTE plugin.
-- **Marketplace de LinkContrata** = el marketplace de negocio donde se publican oportunidades
-  y las empresas postulan. "Promover al marketplace" se refiere a **este** (el comando
-  `promote_project_to_marketplace`).
+exige tu confirmación en `user_confirmation` y la guarda en el historial). Guía: https://linkcontrata.lat/ayuda/flujos-con-ia
 
 ### Filosofía (hacia microservicios)
 
