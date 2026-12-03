@@ -25,6 +25,9 @@ que se lee con `batch` (`mcp__plugin_linkcontrata_linkcontrata__batch`). Lectura
    completo de una norma, lee `get_regulatory_document` con su id; para navegar/filtrar el
    catálogo (fuente, año, tipo), `list_regulatory_documents` (también con `batch`; varios
    documentos pueden ir en un mismo `batch`).
+   Para un número o código concreto («Directiva 012-2025», «Resolución 1234-2025-TCE») o palabras exactas, usa la
+   **búsqueda normal**: `list_regulatory_documents` con `q` encuentra esas palabras en el título o el texto (sin tildes,
+   por raíz), pone primero los que las tienen en el título y trae en `match` el pasaje donde aparecen.
 3. **Responde citando la fuente.** Resume con base en los fragmentos recuperados y **cita**
    cada afirmación con su `label` y el documento (título y enlace). No inventes artículos ni números: si el corpus no lo cubre,
    dilo y sugiere afinar la consulta.
