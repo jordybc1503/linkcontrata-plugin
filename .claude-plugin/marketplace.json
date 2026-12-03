@@ -11,7 +11,7 @@
     {
       "name": "linkcontrata",
       "source": "./plugin",
-      "description": "Control LinkContrata from your assistant: regulations, opportunities, projects and offer preparation (public → presented in the SEACE, private → sent in LinkContrata) — signing in with your LinkContrata account (no token). · Controla LinkContrata desde tu asistente: normativa, oportunidades, proyectos y preparación de ofertas (públicas → se presentan en el SEACE, privadas → se envían en LinkContrata) — iniciando sesión con tu cuenta (sin tokens).",
+      "description": "Apply to Peruvian public procurement (OECE/SEACE) from your AI assistant: the company Cerebro, recommended processes, offer flows with their SEACE file, and the regulations — signing in with your own LinkContrata account. · Postula a contrataciones públicas del Perú (OECE/SEACE) desde tu asistente de IA: el Cerebro de la empresa, procesos recomendados, flujos de oferta con su expediente para el SEACE y la normativa — iniciando sesión con tu cuenta de LinkContrata.",
       "keywords": [
         "contrataciones",
         "procurement",
@@ -22,7 +22,7 @@
         "regulatorio",
         "regulatory"
       ],
-      "version": "0.18.0"
+      "version": "0.18.1"
     }
   ]
 }
