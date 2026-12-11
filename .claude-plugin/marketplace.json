@@ -11,7 +11,7 @@
     {
       "name": "linkcontrata",
       "source": "./plugin",
-      "description": "Apply to Peruvian public procurement (OECE/SEACE) from your AI assistant: the company Cerebro, recommended processes, offer flows with their SEACE file, and the regulations — signing in with your own LinkContrata account. · Postula a contrataciones públicas del Perú (OECE/SEACE) desde tu asistente de IA: el Cerebro de la empresa, procesos recomendados, flujos de oferta con su expediente para el SEACE y la normativa — iniciando sesión con tu cuenta de LinkContrata.",
+      "description": "Apply to Peruvian public procurement (OECE/SEACE) from your AI assistant: the company Cerebro, recommended processes, offer flows with their SEACE file, the regulations, and quality management of the works you win — signing in with your own LinkContrata account. · Postula a contrataciones públicas del Perú (OECE/SEACE) desde tu asistente de IA: el Cerebro de la empresa, procesos recomendados, flujos de oferta con su expediente para el SEACE la normativa y la calidad de las obras que ganaste — iniciando sesión con tu cuenta de LinkContrata.",
       "keywords": [
         "contrataciones",
         "procurement",
@@ -20,9 +20,11 @@
         "oece",
         "marketplace",
         "regulatorio",
-        "regulatory"
+        "regulatory",
+        "obras",
+        "calidad"
       ],
-      "version": "0.19.0"
+      "version": "0.20.0"
     }
   ]
 }
