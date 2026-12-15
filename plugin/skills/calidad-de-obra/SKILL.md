@@ -30,8 +30,9 @@ pide sus esquemas con `describe_command` antes de usarlos.
 | Puntos de control | `list_obra_checkpoints`, `list_obra_alerts` | `create_obra_checkpoint`, `update_obra_checkpoint` (`ejecutado: true` + cierre), `delete_obra_checkpoint` |
 | Checklists | `list_obra_templates`, `list_obra_inspections`, `get_obra_inspection` | `create_obra_inspection`, `create_obra_template`, `update_obra_template` |
 | No conformidades | `list_obra_nonconformities`, `get_obra_nonconformity`, `get_obra_nonconformity_summary` | `open_obra_nonconformity`, `advance_obra_nonconformity` |
-| Ensayos | `get_obra_test_catalog`, `list_obra_tests`, `get_obra_test`, `list_obra_laboratories` | `schedule_obra_test`, `schedule_obra_test_series`, `advance_obra_test`, `create_obra_laboratory`, `review_obra_laboratory` (revisión documental, antes de aprobar), `approve_obra_laboratory` |
+| Ensayos | `get_obra_test_catalog`, `list_obra_tests`, `get_obra_test`, `list_obra_laboratories` | `schedule_obra_test`, `schedule_obra_test_series`, `advance_obra_test`, `update_obra_test` / `cancel_obra_test` (solo programados), `observe_obra_test_result` (Supervisión devuelve un resultado), `create_obra_laboratory`, `review_obra_laboratory` (revisión documental, antes de aprobar), `approve_obra_laboratory` |
 | Repositorio y reportes | `list_obra_documents`, `get_obra_repository_summary`, `list_obra_change_log`, `get_obra_report_preview`, `list_obra_exported_reports`, `get_obra_report` (CSV) | — (documentos, Excel y PDF: web) |
+| Presentar a la Supervisión | `list_obra_submissions` | `submit_obra_to_supervision` (documento o autorización de ingreso de material), `respond_obra_submission` (solo Supervisión: conforme / observado) |
 | Seguridad F.2 | `list_obra_safety_records`, `get_obra_safety_record` | `create_obra_safety_record`, `close_obra_safety_record` |
 
 ## Recetas
@@ -41,7 +42,8 @@ pide sus esquemas con `describe_command` antes de usarlos.
   `open_obra_nonconformity` con `inspeccion_id`.
 - **No conformidad**: abrir (título, severidad menor/mayor/crítica, origen, frente) → `advance_obra_nonconformity` con
   `a`: `analisis` (causa, 5 porqués) → `accion` (descripción, `responsable_id` = id de miembro, `fecha_compromiso`) →
-  `ejecucion` (lo que se hizo) → la Supervisión o el residente la **cierra desde la web** (pide foto) o la `devolver`.
+  la ejecución se reporta **desde la web o el celular** (exige foto o PDF de evidencia) → **solo la Supervisión** (y nunca
+  quien reportó la ejecución) la **cierra desde la web** (pide foto) o la `devolver`.
 - **Ensayos**: laboratorio registrado y **aprobado por la Supervisión** antes de la recepción. Programa uno del catálogo
   (`catalogo: "SR-C"`) o la serie de un tramo (`tipo`, `km_inicio`, `km_fin`). Avanza con `etapa` = `siguiente_etapa`
   de `list_obra_tests`: muestra/transporte (equipo de obra) → recepción/ensayo/resultado (solo laboratorio, con

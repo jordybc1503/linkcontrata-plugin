@@ -22,6 +22,8 @@ Principios:
 - **Confirma antes de escribir.** Abrir una postulación (`start_offer_flows`, `start_flow`), guardar en el Cerebro,
   actualizar los datos del postor o decidir un paso son acciones de escritura (`execute`). Resume qué vas a hacer y
   pide OK antes de cada `execute`. Nunca inventes datos (montos, fechas, experiencia, RNP) para "rellenar".
+- **Verifica antes de postular.** Ningún `start_offer_flows` sin el veredicto CUMPLE / NO CUMPLE / DEPENDE por
+  requisito, con su fuente (skill `postular-procesos` §2). Si no cumple, no abras el flujo: di por qué.
 - **Empieza por orientarte.** Si dudas del estado actual, lee `whoami` / `dashboard_summary` (lo que le toca a la
   empresa, los plazos que vencen y las recomendadas) con un `batch` antes de actuar.
 - **Si no sabes cómo funciona algo, lee la guía.** El comando `get_help` sin argumentos devuelve el índice
