@@ -34,16 +34,16 @@ LinkContrata no piensa por ti: te da el ranking y los datos con su fuente; tú r
    empresa en general; `meta.mode` = `semantic` (palabras + significado) o `keyword` (solo palabras).
    El ranking es un **filtro**, no un veredicto: el `fit_score` mide cuánto se parece el objeto a lo que la empresa
    dice que hace, no si cumple los requisitos.
-3. **Verifica los mejores** (los que el usuario consideraría): `get_public_opportunity` (hasta 10 por `batch`) y la
-   sección que decide de las Bases con `get_bases_section` (requisitos de calificación, experiencia, objeto). Para la
-   experiencia mínima que piden, `check_experience_threshold`. Lo que no puedas respaldar queda **por confirmar**.
+3. **Verifica antes de ofrecer postular** los que el usuario consideraría, con la verificación de la skill
+   `postular-procesos` (§2): tabla por requisito con su fuente (Bases y Cerebro/datos del postor), incluido el lugar
+   y la modalidad de ejecución, veredicto **CUMPLE / NO CUMPLE / DEPENDE** y, aparte, el riesgo de ejecución.
 4. **Entrega la lista** (lo mejor primero): código, entidad, monto (o «no publicado»), plazo real (`apply_until`, hora de
-   Lima), por qué encaja (cita el nodo o página del Cerebro), los bloqueos y qué falta confirmar. Si nada encaja, dilo.
+   Lima), por qué encaja (cita el nodo o página del Cerebro), los bloqueos, el veredicto y su porqué, y qué falta confirmar. Si nada encaja, dilo.
    - **Feedback**: lo que el usuario quiera ver después, `save_recommendation`; lo que no le interesa,
      `dismiss_recommendation` con `reason` (`monto`, `region`, `rubro`, `plazo`, `requisitos`, `otro`) — no vuelve a
      salir y las parecidas bajan. Si la respuesta trae `preference_hint`, propónselo («¿Excluir a ENTIDAD X de Qué
      buscamos?») y, si acepta, `update_search_preferences` con todo «Qué buscamos» y ese `field` = su `value`.
-5. **Postular**: cuando el usuario diga a cuáles («ayúdame a postular a x, y, z»), confirma la lista con él y abre un
+5. **Postular**: de los que CUMPLEN (o DEPENDE ya resuelto, o «no cumple sola» con el remedio elegido), cuando el usuario diga a cuáles («ayúdame a postular a x, y, z»), confirma la lista con él y abre un
    flujo de postulación por proceso con `start_offer_flows` (`opportunity_ids`, `user_confirmation` = lo que dijo) por
    `execute` (si `list_commands` aún no lo trae, un `start_flow` con `kind: "public_offer"` y el
    `public_opportunity_id` por proceso). Luego trabaja cada flujo con la skill `trabajar-flujo` (o `preparar-propuesta`).
@@ -94,7 +94,8 @@ ampliar.
    `search_regulations` con filtros si aplican y cita el documento. Lo que no tenga respaldo queda como **por
    confirmar**, nunca como cumplido.
 6. **Entrega la lista corta** (lo mejor primero), por cada una: título y código, entidad, monto, **plazo real** (qué
-   hacer y hasta cuándo, hora de Lima), por qué encaja (con su fuente) y qué falta confirmar. Después, en breve, los
+   hacer y hasta cuándo, hora de Lima), por qué encaja (con su fuente) y qué falta confirmar, con el veredicto
+   (postular-procesos §2). Después, en breve, los
    descartados con su motivo y los procesos por verificar. Si nada encaja, dilo así: una lista vacía bien explicada es
    un resultado válido.
 
@@ -104,8 +105,9 @@ ampliar.
   márcalo por confirmar.
 - No postules ni abras flujos sin que el usuario lo pida y lo confirme (`start_offer_flows` lleva su
   `user_confirmation`); para preparar una oferta usa `preparar-propuesta` / `trabajar-flujo`.
-- Un `blocker` no es un descarte automático: explícaselo al usuario (p. ej. «el RNP de servicios no figura en tus datos
-  del postor») y deja que decida; muchos se resuelven (registrar el RNP, un consorcio, otra experiencia).
+- Los `blockers` del ranking son pistas por palabras, no el cumplimiento: lo decide la verificación con las Bases
+  (paso 3). Explícaselos al usuario; muchos se resuelven (registrar el RNP, un consorcio, otra experiencia).
+- Un proceso que NO CUMPLE no se ofrece para postular: di por qué y ofrece descartarlo.
 - Si el usuario quiere ver los resultados en pantalla, usa `show_command` con `list_opportunities`.
 
 Responde en el idioma del usuario. / Reply in the user's language.

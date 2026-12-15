@@ -12,8 +12,8 @@ envía:** esta skill deja todo listo para que el usuario la presente.
 
 ## Si hay un flujo con IA
 
-Si el usuario tiene (o quiere) un flujo con IA para esta oportunidad, usa la skill `trabajar-flujo` (`start_flow` para
-abrirlo): cada paso queda registrado con su informe y sus fuentes, y las decisiones las toma la empresa en la web.
+Si el usuario tiene (o quiere) un flujo con IA para esta oportunidad, usa la skill `trabajar-flujo` (ábrelo con
+`start_offer_flows` solo después del veredicto del paso 4): cada paso queda registrado con su informe y sus fuentes, y las decisiones las toma la empresa en la web.
 
 Esta skill casi solo lee: los comandos de lectura (`list_opportunities`, `get_public_opportunity`, `get_bases_section`, `get_process_deadlines`, `whoami`,
 `get_company_procurement_profile`, `get_bidder_profile`, `check_experience_threshold`, `search_norms`,
@@ -67,8 +67,11 @@ ficha y `whoami`). Si no conoces los argumentos de un comando, pídelos con `des
    soles, `since` si limitan los años). Las reglas: `search_norms` / `get_norm_article` para la Ley 32069 y su
    Reglamento (cita con su `url`; si `modificado`, el texto vigente es la cita de la nota) y `search_regulations` /
    `get_regulatory_document` para opiniones y resoluciones. Revisa el RNP vigente en el capítulo del proceso,
-   impedimentos (Ley, art. 30) y, en contratos menores (≤ 8 UIT), sus reglas (Ley, art. 34). No declares elegible a la
-   empresa por tu cuenta: lista lo que el usuario debe confirmar. Si faltan datos del postor, ofrécele guardarlos con
+   impedimentos (Ley, art. 30) y, en contratos menores (≤ 8 UIT), sus reglas (Ley, art. 34). Cierra con un veredicto
+   **CUMPLE / NO CUMPLE / DEPENDE** (skill `postular-procesos` §2), con el lugar y la modalidad de ejecución contra
+   las condiciones de la empresa en el Cerebro: CUMPLE solo si cada requisito tiene su sección de las Bases y una
+   fuente de la empresa; si no, DEPENDE con lo que el usuario debe confirmar. Si NO CUMPLE, dilo y no prepares la
+   oferta salvo que el usuario lo pida. Si faltan datos del postor, ofrécele guardarlos con
    `update_bidder_profile` / `add_bidder_experience` (escritura: `execute`, con su confirmación).
 5. **Borradores en Markdown**, listos para copiar:
    - **Cotización / oferta económica** con los ítems del proceso (cantidad, unidad, precio unitario, total);

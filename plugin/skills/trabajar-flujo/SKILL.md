@@ -96,6 +96,7 @@ El producto final de un flujo de oferta pública es el **expediente** que la emp
   posición), lo reportó desde la web o respondió una pregunta, lee la nota o la respuesta, rehaz lo que cambió y solo
   entonces reporta con la `revision` vigente. Si el paso actual ya es otro, empieza el bucle de nuevo. Si la API dice
   que el paso lo decide la empresa, sigue el paso 3 (pregúntale al usuario).
+- Antes de abrir un flujo de oferta, haz la verificación de la skill `postular-procesos` §2 (veredicto por requisito).
 - Para abrir un flujo nuevo ejecuta `start_flow` con `execute` (confirma antes con el usuario); si ya hay uno abierto para esa
   proceso la API lo dice: búscalo con `list_flows` (`state: "open"`) y trabaja ese.
 - Reportar y preguntar necesitan el conector con permiso de **lectura y escritura**; si falla por permisos, ve la

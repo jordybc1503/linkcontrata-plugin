@@ -12,8 +12,8 @@ Prepara una oferta para: **$ARGUMENTS**.
    requisitos de las Bases, revisa la elegibilidad con la normativa y deja la cotización, la carta y las declaraciones
    listas **para presentarlas en el SEACE** (LinkContrata no la envía).
 3. Empieza diciendo cuánto falta para el cierre. Nunca inventes datos: lo desconocido va como **[completar]**.
-4. Ofrece abrir la **postulación** (comando `start_offer_flows` con el id del proceso, vía
+4. Si el veredicto es CUMPLE (o el usuario eligió el remedio), ofrece abrir la **postulación** (comando `start_offer_flows` con el id del proceso, vía
    `mcp__plugin_linkcontrata_linkcontrata__execute`) para que cada paso quede registrado y la empresa decida en la web; si
-   acepta, sigue la skill `trabajar-flujo`.
+   acepta, sigue la skill `trabajar-flujo`. Si es NO CUMPLE, no lo ofrezcas: di por qué.
 
 Responde en el idioma del usuario. / Reply in the user's language.
