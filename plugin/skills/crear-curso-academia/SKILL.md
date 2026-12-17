@@ -32,8 +32,20 @@ pide sus esquemas con `describe_command` antes de usarlos.
 5. **Crea todo de una vez** con `create_academy_course` y `modules` (todo o nada; siempre en borrador). Si es muy largo,
    créalo con los primeros módulos y sigue con `add_academy_module` y `add_academy_lesson`.
 6. **Evaluación**: `set_academy_quiz`, solo con lo que enseñan las lecciones y con la explicación de cada respuesta.
-7. Dale `panel_url` (para editar, poner la portada y las clases en vivo) y `preview_url` (para leerlo como alumno).
+7. Dale `panel_url` (para editar y poner la portada) y `preview_url` (para leerlo como alumno).
 8. Cuando lo haya revisado y te lo diga, `set_academy_course_status` con `review`. Publica un administrador.
+
+## Un curso en vivo
+
+- **Cohorte** con `update_academy_course`: `modality: live`, `starts_on`, `ends_on`, `schedule_text`, `enroll_until`,
+  `seats`, `min_attendance_pct`. Pregunta cada dato; no los supongas.
+- **Clases**: `create_academy_session` (una) o `create_academy_session_series` (días + hora de Lima + semanas). Pide el
+  enlace de la sala de Meet o Zoom: no lo inventes. Antes de una serie, muéstrale la lista de fechas y confírmala.
+- **Cambios**: `update_academy_session`; `cancel_academy_session` avisa a todos y no se deshace (confírmalo). Para explicar
+  el cambio, `create_academy_announcement`.
+- **Después de la clase**: `set_academy_session_recording` con el enlace de YouTube; `get_academy_session_attendance` y
+  `set_academy_session_attendance` solo con lo que diga el docente (cuenta para el certificado).
+- **Anuncios**: `create_academy_announcement` manda un correo a cada alumno: muéstrale el texto y confírmalo.
 
 ## Reglas
 
@@ -49,5 +61,6 @@ pide sus esquemas con `describe_command` antes de usarlos.
 - `body`, `learn`, `resources` y `questions` **reemplazan** lo anterior: lee antes y envíalo completo.
 - El precio, la moneda y el orden en el catálogo son solo de un administrador (`can_edit_admin_fields`).
 - Confirma cada escritura; en un curso publicado el cambio se ve al momento. `delete_academy_module`,
-  `delete_academy_lesson` y `set_academy_course_status` llevan lo que dijo el usuario en `user_confirmation`.
-- Van por el panel web: portada, clases en vivo, alumnos, certificados, ventas y borrar el curso.
+  `delete_academy_lesson`, `set_academy_course_status`, `cancel_academy_session`, `create_academy_session_series` y
+  `create_academy_announcement` llevan lo que dijo el usuario en `user_confirmation`.
+- Van por el panel web: portada, alumnos, certificados, ventas y borrar el curso.
