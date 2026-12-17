@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "linkcontrata-academia",
+  "displayName": "LinkContrata Academia — para instructores",
+  "version": "0.1.0",
+  "description": "For LinkContrata Academia instructors: build and maintain your courses with your AI — outline, modules, lessons, downloadable files, interactive HTML pages and the quiz — then send them to review. · Para instructores de LinkContrata Academia: arma y mantiene tus cursos con tu IA — temario, módulos, lecciones, archivos, páginas interactivas y evaluación — y envíalos a revisión.",
+  "author": {
+    "name": "LinkContrata",
+    "url": "https://academia.linkcontrata.lat"
+  },
+  "homepage": "https://academia.linkcontrata.lat",
+  "privacyPolicyUrl": "https://linkcontrata.lat/politica-de-privacidad",
+  "repository": "https://github.com/jordybc1503/LinkContratav2",
+  "license": "MIT",
+  "keywords": [
+    "linkcontrata",
+    "academia",
+    "cursos",
+    "instructores",
+    "e-learning",
+    "mcp"
+  ],
+  "mcpServers": {
+    "linkcontrata": {
+      "type": "http",
+      "url": "https://linkcontrata.lat/mcp"
+    }
+  }
+}

@@ -63,3 +63,15 @@ The npm package `@linkcontrata/mcp` (stdio + personal token) is deprecated.
 ---
 
 Plugin details and component docs: [`plugin/README.md`](plugin/README.md). License: MIT.
+
+## LinkContrata Academia (instructores)
+
+Si enseñas en [LinkContrata Academia](https://academia.linkcontrata.lat), instala el plugin para instructores: arma tus
+cursos con tu IA (temario por módulos, lecciones, archivos, páginas interactivas y evaluación).
+
+```
+/plugin marketplace add jordybc1503/linkcontrata-plugin
+/plugin install linkcontrata-academia@linkcontrata
+```
+
+Detalles en [`plugin-academia/README.md`](plugin-academia/README.md).
