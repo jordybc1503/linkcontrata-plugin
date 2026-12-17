@@ -24,7 +24,19 @@
         "obras",
         "calidad"
       ],
-      "version": "0.23.0"
+      "version": "0.26.0"
+    },
+    {
+      "name": "linkcontrata-academia",
+      "source": "./plugin-academia",
+      "description": "For LinkContrata Academia instructors: build and maintain your courses with your AI — outline, modules, lessons, downloadable files, interactive HTML pages and the quiz — then send them to review. · Para instructores de LinkContrata Academia: arma y mantiene tus cursos con tu IA — temario, módulos, lecciones, archivos, páginas interactivas y evaluación — y envíalos a revisión.",
+      "keywords": [
+        "academia",
+        "cursos",
+        "instructores",
+        "e-learning"
+      ],
+      "version": "0.1.0"
     }
   ]
 }
