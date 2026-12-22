@@ -1,6 +1,6 @@
 ---
 name: crear-curso-academia
-description: Create or improve a course of LinkContrata Academia (academia.linkcontrata.lat) with its instructor, end to end — agree the outline by modules with their goals and hours, write the lessons in Markdown citing every regulation with its date and source, set each lesson's type, attach templates, add interactive pages, build the quiz and send it to review. Only for the academy's instructors and admins with their account linked. Use it for "crea un curso sobre la Ley 32069", "arma un programa de 24 horas", "agrega una lección", "sube esta plantilla a la lección 3", "haz la evaluación", "envía el curso a revisión". · Crea o mejora un curso de LinkContrata Academia con su instructor, de principio a fin: temario por módulos, lecciones citando cada norma, tipo de cada lección, archivos, páginas interactivas, evaluación y envío a revisión.
+description: Create or improve a course of LinkContrata Academia (academia.linkcontrata.lat) with its instructor, end to end — agree the outline by modules with their goals and hours, write the lessons in Markdown citing every regulation with its date and source, set each lesson's type, attach templates, add interactive pages, build the practices, exams and assignments, and send it to review. Only for the academy's instructors and admins with their account linked. Use it for "crea un curso sobre la Ley 32069", "arma un programa de 24 horas", "agrega una lección", "sube esta plantilla a la lección 3", "haz el examen", "pon un trabajo final", "envía el curso a revisión". · Crea o mejora un curso de LinkContrata Academia con su instructor, de principio a fin: temario por módulos, lecciones citando cada norma, tipo de cada lección, archivos, páginas interactivas, prácticas, exámenes y trabajos, y envío a revisión.
 argument-hint: "[tema del curso, o el curso y lo que hay que cambiar]"
 allowed-tools: mcp__plugin_linkcontrata-academia_linkcontrata__list_commands, mcp__plugin_linkcontrata-academia_linkcontrata__describe_command, mcp__plugin_linkcontrata-academia_linkcontrata__batch, mcp__plugin_linkcontrata-academia_linkcontrata__execute, Read, Write, Bash
 ---
@@ -15,7 +15,7 @@ pide sus esquemas con `describe_command` antes de usarlos.
 
 `batch`: `list_academy_courses`.
 
-- «No está vinculado»: pídele que entre en academia.linkcontrata.lat → **Mis cursos** → **Vincular mi cuenta de
+- «No está vinculado»: pídele que entre en academia.linkcontrata.lat → **Panel** (al final) → **Vincular mi cuenta de
   LinkContrata**, y que confirme con el usuario que tiene conectado aquí. No sigas hasta que funcione.
 - «Esta sección es para instructores»: su cuenta es de alumno; el rol lo da un administrador de la academia.
 - Si el curso ya existe, léelo con `get_academy_course` (y cada lección con `get_academy_lesson`) antes de proponer cambios.
@@ -42,7 +42,18 @@ pide sus esquemas con `describe_command` antes de usarlos.
    codifícalo tú; si no, pídele que lo suba en el panel.
 7. **Páginas interactivas** (un simulador, un ejercicio que se corrige solo, un diagrama): usa la skill
    `pagina-interactiva`. Una lección puede ser solo su página.
-8. **Evaluación**: `set_academy_quiz`, solo con lo que enseñan las lecciones y con la explicación de cada respuesta.
+8. **Prácticas, exámenes y trabajos** (`create_academy_activity`, de una en una). Evalúan si el alumno sabe HACERLO, no si
+   recuerda una definición:
+   - una **práctica** (`practice`) corta por módulo: se corrige sola, se repite y no cuenta para el certificado;
+   - un **examen** (`exam`), con `required: true` si cuenta para el certificado;
+   - un **trabajo** (`assignment`) donde el alumno produce lo que haría en su empresa (una matriz, una consulta, un
+     presupuesto) con `file` u `open` y una `rubric` clara. Lo corrige el profesor en el panel: pregúntale si podrá
+     hacerlo antes de ponerlo como obligatorio.
+   Mezcla los tipos de pregunta: un cálculo (`number`), ordenar etapas (`order`), relacionar o clasificar (`match`),
+   completar un texto (`blanks`), varias correctas (`multiple`), un caso (`context`) con dos o tres preguntas. Deja
+   `single` para menos de la mitad. Solo lo que enseñan las lecciones; resuelve tú cada cálculo dos veces; da la
+   explicación de cada respuesta con la norma. Muéstraselas al instructor antes de crearlas. Las entregas de los alumnos
+   no se ven por aquí: se califican en el panel (`/panel/calificar`).
 9. Dale `panel_url` (para editar y poner la portada) y `preview_url` (para leerlo como alumno).
 10. Cuando lo haya revisado y te lo diga, `set_academy_course_status` con `review`. Publica un administrador.
 
@@ -51,7 +62,7 @@ pide sus esquemas con `describe_command` antes de usarlos.
 - **Cohorte** con `update_academy_course`: `modality: live`, `starts_on`, `ends_on`, `schedule_text`, `enroll_until`,
   `seats`, `min_attendance_pct`. Pregunta cada dato; no los supongas.
 - **Clases**: `create_academy_session` (una) o `create_academy_session_series` (días + hora de Lima + semanas). Pide el
-  enlace de la sala de Meet o Zoom: no lo inventes. Antes de una serie, muéstrale la lista de fechas y confírmala.
+  enlace de la sala de Meet o Zoom (en un curso gratis, también una transmisión de YouTube): no lo inventes. Antes de una serie, muéstrale la lista de fechas y confírmala.
 - **Cambios**: `update_academy_session`; `cancel_academy_session` avisa a todos y no se deshace (confírmalo). Para explicar
   el cambio, `create_academy_announcement`.
 - **Después de la clase**: `set_academy_session_recording` con el enlace de YouTube; `get_academy_session_attendance` y
